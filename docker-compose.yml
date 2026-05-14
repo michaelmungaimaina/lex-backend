@@ -1,0 +1,84 @@
+version: '3.9'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: lex_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE:      lex_carwash_db
+      MYSQL_USER:          lex_user
+      MYSQL_PASSWORD:      your_strong_password_here
+    ports:
+      - "3306:3306"
+    volumes:
+      - lex_mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --default-time-zone=+03:00
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "lex_user", "-pyour_strong_password_here"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: lex_api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      NODE_ENV:              production
+      PORT:                  3000
+      DB_HOST:               mysql
+      DB_PORT:               3306
+      DB_NAME:               lex_carwash_db
+      DB_USER:               lex_user
+      DB_PASSWORD:           your_strong_password_here
+      DB_SYNC:               "false"
+      JWT_SECRET:            change_this_to_a_strong_random_secret_at_least_32_chars
+      JWT_EXPIRES_IN:        8h
+      JWT_REFRESH_SECRET:    change_this_refresh_secret_also_at_least_32_chars
+      JWT_REFRESH_EXPIRES_IN: 7d
+      MPESA_ENV:             sandbox
+      MPESA_CALLBACK_BASE_URL: https://api.lexcarwash.co.ke
+      AT_USERNAME:           sandbox
+      LOG_LEVEL:             info
+    ports:
+      - "3000:3000"
+    volumes:
+      - lex_uploads:/app/uploads
+      - lex_logs:/app/logs
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  nginx:
+    image: nginx:alpine
+    container_name: lex_nginx
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - lex_uploads:/app/uploads:ro
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 5s
+
+volumes:
+  lex_mysql_data:
+  lex_uploads:
+  lex_logs:

@@ -1,0 +1,135 @@
+# ========================
+# Dependencies
+# ========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ========================
+# Environment variables
+# ========================
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+.env.*.local
+
+# ========================
+# Logs
+# ========================
+logs/
+*.log
+logs/*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ========================
+# Runtime data
+# ========================
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# ========================
+# Coverage / testing
+# ========================
+coverage/
+*.lcov
+.nyc_output/
+
+# Jest / Mocha / Vitest
+jest-cache/
+.mocha-cache/
+.vitest/
+
+# ========================
+# Build output
+# ========================
+dist/
+build/
+out/
+tmp/
+temp/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# ========================
+# Cache
+# ========================
+.cache/
+.eslintcache
+.parcel-cache/
+.turbo/
+.vercel/
+
+# ========================
+# Dependency lock artifacts (optional - usually KEEP these)
+# Uncomment only if needed:
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# ========================
+# IDE / Editors
+# ========================
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# ========================
+# OS files
+# ========================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# ========================
+# Docker
+# ========================
+docker-compose.override.yml
+*.override.yml
+
+# ========================
+# Logs and debugging
+# ========================
+debug.log
+npm-debug.log
+
+# ========================
+# Runtime frameworks (common)
+# ========================
+uploads/
+storage/
+public/uploads/
+
+# ========================
+# Firebase / serverless
+# ========================
+.firebase/
+.firebase-debug.log
+
+# ========================
+# Prisma (if used)
+# ========================
+prisma/migrations/dev*
+prisma/*.db
+
+# ========================
+# Next.js (if backend includes API routes)
+# ========================
+.next/
+
+# ========================
+# Misc
+# ========================
+.env.backup
+*.tgz
